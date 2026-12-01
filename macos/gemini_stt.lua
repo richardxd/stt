@@ -237,7 +237,7 @@ local function ensureCanvas()
   if canvas then return end
   canvas = hs.canvas.new({ x = 0, y = 0, w = CW, h = CH })
   canvas:level(hs.canvas.windowLevels.overlay)
-  canvas:behavior({ "canJoinAllSpaces", "stationary", "ignoresCycle" })
+  canvas:behavior({ "moveToActiveSpace", "fullScreenAuxiliary", "stationary", "ignoresCycle" })
   canvas:clickActivating(false)
   canvas[E.bg] = { type = "rectangle", action = "strokeAndFill", fillColor = mix(MINI.bg, MINI.bg, 0),
                    strokeColor = mix(MINI.border, MINI.border, 0), strokeWidth = 1,
